@@ -39,6 +39,47 @@ const lens = (a, b, k) => `${arc(a, b, k)}${arc(b, a, k)}`;
 const label = (x, y, text, step, anchor) => ({ kind: "label", x, y, text, step, anchor });
 const dot = (cx, cy, r, step) => ({ kind: "dot", cx: r1(cx), cy: r1(cy), r, step });
 
+// TracePilot: traces, logs and metrics become cited facts; three hypotheses
+// are tested against them and two are struck out; then the recorded traffic is
+// replayed with the fix, and the spike is gone.
+function tracepilot() {
+  const r = rng(7);
+  const items = [];
+  const facts = [44, 76, 108, 140, 172].map((y) => [112, y]);
+  for (let i = 0; i < 6; i++) {
+    const y = r1(30 + i * 30 + (r() - 0.5) * 10);
+    const [fx, fy] = facts[Math.min(4, Math.floor(i * 0.9))];
+    items.push({ kind: "faint", d: `M10 ${y}C56 ${y} 70 ${fy} ${fx - 6} ${fy}`, step: i * 0.3, t: 650 });
+  }
+  facts.forEach(([x, y], i) => items.push(dot(x, y, 3, 2 + i * 0.2)));
+  const hyp = [58, 110, 162].map((y) => [178, y]);
+  hyp.forEach(([hx, hy], h) => {
+    [0, 2, 4].forEach((f, k) => {
+      const [fx, fy] = facts[(f + h) % 5];
+      items.push({ kind: "faint", d: `M${fx + 4} ${fy}C140 ${fy} 150 ${hy} ${hx - 8} ${hy}`, step: 3.4 + h * 0.4 + k * 0.1, t: 450 });
+    });
+    if (h === 1) items.push(dot(hx, hy, 5, 5.2));
+    else {
+      items.push({ kind: "line", d: circle(hx, hy, 6), step: 4.8 + h * 0.2, t: 300 });
+      items.push({ kind: "line", d: `M${hx - 9} ${hy - 9}L${hx + 9} ${hy + 9}`, step: 6 + h * 0.3, t: 220 });
+    }
+  });
+  items.push(
+    { kind: "grid", d: "M222 186H350", step: 6.4, t: 500 },
+    { kind: "faint", d: "M222 178H276C288 178 290 120 300 120H350", step: 7, t: 800 },
+    { kind: "bold", d: "M188 110C206 110 206 178 222 178H350", step: 8.4, t: 900 },
+    label(10, 214, "traces, logs, metrics", 0.5),
+    label(112, 30, "facts", 2.2, "middle"),
+    label(196, 30, "3 hypotheses, tested", 4.2),
+    label(304, 112, "incident", 7.4, "middle"),
+    label(222, 206, "replayed with the fix", 9)
+  );
+  return {
+    label: "Diagram: traces, logs and metrics become cited facts; three hypotheses are tested against them and two are struck out; the recorded traffic is then replayed with the fix, and the latency spike is gone.",
+    items,
+  };
+}
+
 // Kavach: words in any of 22 languages, by voice or text, gather into one case
 // file, then ten steps in order, with clocks on the deadlines.
 function kavach() {
@@ -262,7 +303,7 @@ function skillbarter() {
   };
 }
 
-const DIAGRAMS = { kavach, deepresearch, loopdetector, leetcode, tollgate, rideradar, skillbarter };
+const DIAGRAMS = { tracepilot, kavach, deepresearch, loopdetector, leetcode, tollgate, rideradar, skillbarter };
 
 export default function Diagram({ id }) {
   const make = DIAGRAMS[id];

@@ -22,9 +22,22 @@ export const profile = {
 
 // One scene each, in this order. Each shows its type, name, one line and
 // links; "Details" opens the stack and three points. The four older projects
-// are described from the résumé; DeepResearch, Loop Detector and Tollgate
-// from their READMEs (and Tollgate's docs/PROGRESS.md).
+// are described from the résumé; TracePilot, DeepResearch, Loop Detector and
+// Tollgate from their READMEs (and Tollgate's docs/PROGRESS.md).
 export const projects = [
+  {
+    id: "tracepilot",
+    name: "TracePilot",
+    type: "Incident investigation with counterfactual replay",
+    summary: "Finds the root cause of an incident from traces, logs and metrics, then replays the recorded traffic with a fix applied.",
+    stack: "Claude via the Anthropic SDK, Zod · TypeScript, SQLite, a discrete-event simulator, Hono, React",
+    points: [
+      "The model only cites evidence IDs: tools write every fact, and a verifier re-reads each one from the store.",
+      "Competing hypotheses are tested by the engine against predictions; a skeptic must run new queries against the leader.",
+      "Replays the recorded workload through a deterministic simulator: byte-exact with no patch, with side effects flagged.",
+    ],
+    links: [{ label: "Source", href: "https://github.com/ktripathi2281/TracePilot" }],
+  },
   {
     id: "kavach",
     name: "Kavach",

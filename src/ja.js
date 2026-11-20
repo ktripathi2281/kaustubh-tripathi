@@ -18,6 +18,7 @@ export const ja = {
 // Each one shows on hover, or once as it scrolls into view on a phone.
 export const titles = {
   name: "カウストゥブ・トリパティ", // Kausutubu Toripati
+  tracepilot: "トレースパイロット", // Torēsu Pairotto
   kavach: "カヴァチ", // Kavachi
   deepresearch: "ディープリサーチ", // Dīpu Risāchi
   loopdetector: "ループディテクター", // Rūpu Ditekutā
@@ -27,5 +28,5 @@ export const titles = {
   skillbarter: "スキルバーター", // Sukiru Bātā
 };
 
-// The numeral seals on the seven project scenes, in order.
-export const numerals = ["一", "二", "三", "四", "五", "六", "七"];
+// The numeral seals on the eight project scenes, in order.
+export const numerals = ["一", "二", "三", "四", "五", "六", "七", "八"];
