@@ -4,7 +4,7 @@ import Intro, { REVEAL } from "./components/Intro.jsx";
 import Diagram from "./components/Diagrams.jsx";
 import { Horizon } from "./components/InkLine.jsx";
 import { NumeralSeal, Title, VerticalLabel } from "./components/marks.jsx";
-import { about, certificates, profile, projects, timeline, toolkit } from "./data.js";
+import { about, certificates, essays, profile, projects, timeline, toolkit } from "./data.js";
 import { ja, numerals, titles } from "./ja.js";
 
 const year = new Date().getFullYear();
@@ -43,6 +43,7 @@ function Opening() {
           </div>
         </div>
       </div>
+      <Ledger />
       <Horizon seed={101} />
       <div className="below reveal opening-below">
         <ul className="links">
@@ -52,12 +53,111 @@ function Opening() {
           <li>
             <a href={`mailto:${profile.email}`}>Email</a>
           </li>
+          <li>
+            <Ext href={profile.github}>GitHub</Ext>
+          </li>
+          <li>
+            <Ext href={profile.linkedin}>LinkedIn</Ext>
+          </li>
         </ul>
         <p className="label hint">
           Scroll <span aria-hidden="true">↓</span>
         </p>
       </div>
+      <Index />
     </section>
+  );
+}
+
+// Beside the name on a wide screen (under it on a phone): where I am now, in
+// four short lines, like the colophon of a catalogue.
+function Ledger() {
+  return (
+    <aside className="ledger reveal" aria-label="At a glance">
+      <dl>
+        <div>
+          <dt className="label">Now</dt>
+          <dd>{profile.now}</dd>
+        </div>
+        <div>
+          <dt className="label">Certified</dt>
+          <dd>
+            {certificates.map((c, i) => (
+              <span key={c.href}>
+                {i > 0 && " and "}
+                <Ext href={c.href}>{i ? c.title.replace(/^Claude Certified /, "") : c.title}</Ext>
+              </span>
+            ))}
+            , by Anthropic
+          </dd>
+        </div>
+        <div>
+          <dt className="label">Writing</dt>
+          <dd>
+            {essays.map((e, i) => (
+              <span key={e.slug}>
+                {i > 0 && ", "}
+                <a href={`/essays/${e.slug}/`}>{e.title}</a>
+              </span>
+            ))}
+          </dd>
+        </div>
+        <div>
+          <dt className="label">Open to</dt>
+          <dd>Software &amp; AI engineering roles</dd>
+        </div>
+      </dl>
+    </aside>
+  );
+}
+
+// Under the opening's line: every work in the scroll, by its numeral, as a
+// table of contents.
+function Index() {
+  return (
+    <nav className="below reveal index" aria-label="The works">
+      <ol>
+        {projects.map((p, n) => (
+          <li key={p.id}>
+            <a href={`#${p.id}`}>
+              <span className="index-n" lang="ja" aria-hidden="true">
+                {numerals[n]}
+              </span>
+              <span className="index-text">
+                <span className="index-name">{p.name}</span>
+                <span className="index-type">{p.type}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+// The stack and three points, set out in full beside the diagram on a wide
+// screen; a phone opens them from Details instead (styles.css, .facts).
+function Facts({ project: p }) {
+  return (
+    <div className="facts">
+      <dl className="more-facts">
+        <div>
+          <dt className="label">Built with</dt>
+          <dd>{p.stack}</dd>
+        </div>
+        {p.context && (
+          <div>
+            <dt className="label">Context</dt>
+            <dd>{p.context}</dd>
+          </div>
+        )}
+      </dl>
+      <ul className="more-points">
+        {p.points.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -110,6 +210,7 @@ function Work({ project: p, n }) {
             In progress
           </p>
         )}
+        <Facts project={p} />
         <Details project={p} />
       </div>
       <Diagram id={p.id} />

@@ -6,6 +6,10 @@ like a distant ridge beyond it. Read down the page, it wraps from scene to scene
 line draws itself as each scene scrolls into view and ends, at the foot of the page, at a seal bearing the
 name in katakana, above layers of stippled ridges.
 
+The opening carries a short ledger beside the name (now, certified, writing, open to) and, under its line,
+an index of the works by their numerals. On a wide screen each work sets out its stack and three points
+beside its diagram; on a phone they open from Details.
+
 The big titles turn to katakana: on hover with a mouse, or once as each scene arrives on a phone. Every
 Japanese string on the site is in [`src/ja.js`](src/ja.js) and is either decorative or shown beside its
 English.

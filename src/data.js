@@ -12,6 +12,7 @@ export const profile = {
   source: "https://github.com/ktripathi2281/kaustubh-tripathi",
   site: "https://kauswhynot.vercel.app",
   availability: "Open to software & AI engineering roles",
+  now: "Product Engineer at Tata Consultancy Services",
   // Public Web3Forms access key for the letter in the footer (safe to publish):
   // letters arrive in the inbox behind it.
   letterKey: "012be787-faa5-4745-90a7-27775d7a9ca8",
