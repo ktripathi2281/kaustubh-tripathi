@@ -1,4 +1,4 @@
-// Seeded randomness, so the ink line and the ridges are identical on every visit.
+// Seeded randomness, so each project drawing is identical on every visit.
 
 export function rng(seed) {
   let a = seed >>> 0;

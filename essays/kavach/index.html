@@ -19,12 +19,22 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Essay I, Confidently wrong: building an AI assistant a fraud victim can rely on at 2 a.m." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="theme-color" content="#0b0b0c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/src/fonts/shippori-mincho-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/styles.css" />
+    <script>
+      // Before first paint: note that JavaScript runs, and whether motion is
+      // welcome (sections then arrive as they scroll in).
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("motion");
+      })();
+    </script>
   </head>
-  <body class="on-page">
+  <body>
     <div id="root"><!--ssr:essay/kavach--></div>
     <script type="module" src="/src/page.js"></script>
   </body>

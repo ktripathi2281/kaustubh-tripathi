@@ -1,10 +1,10 @@
 import { rng } from "../lib/random.js";
 
-// A small ink diagram for each project: how it works, drawn in the same line
-// as the horizons, with a few words. Every one is built from the project's own
-// README or the résumé, and draws itself stroke by stroke as its scene
-// arrives (styles.css, Diagrams). Each item is a stroke ("line", "faint",
-// "grid", "bold"), a filled "dot", or a "label", with the step it is drawn at.
+// A small line drawing for each project: how it works, with a few words. Every
+// one is built from the project's own README or the résumé, and draws itself
+// stroke by stroke as its card arrives (styles.css, Diagrams). Each item is a
+// stroke ("line", "faint", "grid", "bold"; bold is the accent), a filled
+// "dot", or a "label", with the step it is drawn at.
 
 const W = 360;
 const H = 220;

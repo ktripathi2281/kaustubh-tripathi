@@ -1,15 +1,14 @@
-import { StrictMode, useEffect, useRef } from "react";
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import InkLine from "./components/InkLine.jsx";
-import { NameSeal } from "./components/marks.jsx";
-import { profile } from "./data.js";
+import Diagram from "./components/Diagrams.jsx";
+import { Monogram } from "./components/ui.jsx";
+import { profile, projects } from "./data.js";
 import { parse } from "./lib/frontmatter.js";
-import { drawRidges } from "./lib/stipple.js";
 import "./styles.css";
 import "./cards.css";
 
-// The link-preview images in public/og/, one per page (1200×630): paper, the
-// name, the ink line ending at the name seal, and the ridges under it.
+// The link-preview images in public/og/, one per page (1200×630): the dark
+// page, the name or the essay's title, and a drawing of the project beside it.
 // A dev-only page: with `npm run dev` running, `npm run cards` captures each
 // card as public/og/<id>.png. /cards.html shows them all; ?card=<id> shows one.
 const sources = import.meta.glob("../content/essays/*.md", { query: "?raw", import: "default", eager: true });
@@ -18,26 +17,22 @@ const essays = Object.entries(sources).map(([path, source]) => ({
   meta: parse(source).meta,
 }));
 
-function Ridges() {
-  const canvas = useRef(null);
-  useEffect(() => drawRidges(canvas.current), []);
+function Card({ id, drawing, label, children }) {
   return (
-    <div className="ridges card-ridges" aria-hidden="true">
-      <canvas ref={canvas} />
-    </div>
-  );
-}
-
-function Card({ id, children }) {
-  return (
-    <section className="share-card" id={`card-${id}`}>
-      <p className="label card-url">{profile.site.replace(/^https?:\/\//, "")}</p>
-      <div className="card-text">{children}</div>
-      <div className="level card-level">
-        <InkLine seed={2281} layout="wide" end={78} />
-        <NameSeal />
+    <section className="og" id={`card-${id}`}>
+      <div className="og-top">
+        <span className="og-brand">
+          <span className="brand-mark" aria-hidden="true">
+            k
+          </span>
+          {profile.site.replace(/^https?:\/\//, "")}
+        </span>
       </div>
-      <Ridges />
+      <div className="og-text">{children}</div>
+      <figure className="og-art">
+        <span className="og-art-label">{label}</span>
+        <Diagram id={drawing} />
+      </figure>
     </section>
   );
 }
@@ -47,35 +42,50 @@ function Cards() {
   const cards = [
     {
       id: "home",
+      drawing: projects[0].id,
+      label: projects[0].name,
       body: (
         <>
-          <h1 className="card-name">{profile.name}</h1>
-          <p className="label card-sub">
-            {profile.role} · {profile.location}
+          <div className="avatar og-avatar">
+            <Monogram />
+          </div>
+          <h1 className="og-name">{profile.name}</h1>
+          <p className="og-role">{profile.role}</p>
+          <p className="og-sub">
+            {profile.now} · {profile.location}
           </p>
         </>
       ),
     },
-    ...essays.map(({ slug, meta }) => ({
-      id: slug,
-      body: (
-        <>
-          <p className="label">
-            Essay {meta.number} · {meta.project}
-          </p>
-          <h1 className="card-title">{meta.title}</h1>
-          <p className="label card-sub">{profile.name}</p>
-        </>
-      ),
-    })),
+    ...essays.map(({ slug, meta }) => {
+      const project = projects.find((p) => p.id === (meta.plate || slug));
+      return {
+        id: slug,
+        drawing: project?.id,
+        label: project?.name,
+        body: (
+          <>
+            <p className="og-kicker">
+              Essay {meta.number} · {meta.project}
+            </p>
+            <h1 className="og-title">{meta.title}</h1>
+            <p className="og-sub">{meta.subtitle}</p>
+            <p className="og-by">
+              <Monogram className="og-by-mark" />
+              {profile.name}
+            </p>
+          </>
+        ),
+      };
+    }),
   ];
 
   return (
-    <main className={`cards${only ? " cards--one" : ""}`}>
+    <main className={`og-sheet${only ? " og-sheet--one" : ""}`}>
       {cards
         .filter((c) => !only || c.id === only)
         .map((c) => (
-          <Card key={c.id} id={c.id}>
+          <Card key={c.id} id={c.id} drawing={c.drawing} label={c.label}>
             {c.body}
           </Card>
         ))}

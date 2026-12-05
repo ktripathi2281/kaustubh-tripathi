@@ -1,79 +1,147 @@
 /* The share cards (cards.html), each exactly 1200×630. */
 
-.cards {
+.og-sheet {
   display: grid;
   gap: 48px;
   justify-content: start;
   padding: 48px;
 }
 
-.cards--one {
+.og-sheet--one {
   padding: 0;
 }
 
-.share-card {
-  --end: 78%;
+.og {
   position: relative;
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  grid-template-rows: auto 1fr;
+  column-gap: 56px;
   width: 1200px;
   height: 630px;
+  padding: 52px 64px 64px 72px;
   overflow: hidden;
-  background-color: var(--paper);
-  background-image: var(--fibre);
+  background:
+    radial-gradient(ellipse 55% 70% at 18% 0%, rgba(255, 106, 61, 0.12), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.07) 1px, transparent 0) 0 0 / 24px 24px,
+    var(--bg);
 }
 
-.card-url {
-  position: absolute;
-  top: 44px;
-  right: 64px;
+.og-top {
+  grid-column: 1 / -1;
 }
 
-.card-text {
-  position: absolute;
-  top: 120px;
-  left: 96px;
-  right: 96px;
+.og-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 20px;
 }
 
-.card-name {
-  font-size: 92px;
-  line-height: 1.04;
-  letter-spacing: -0.01em;
+.og-brand .brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  font-size: 25px;
 }
 
-.card-title {
-  margin: 14px 0 0;
-  font-size: 84px;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+.og-text {
+  align-self: center;
+  display: grid;
+  justify-items: start;
 }
 
-.card-sub {
-  margin-top: 18px;
-  font-size: 18px;
+.og-avatar {
+  width: 116px;
+  height: 116px;
+  margin-bottom: 30px;
+  border-radius: 26px;
 }
 
-.card-name + .card-sub {
-  font-size: 22px;
+.og-avatar .monogram {
+  border-radius: 23px;
+  font-size: 42px;
 }
 
-.card-level {
-  position: absolute;
-  top: 400px;
-  left: 0;
-  right: 0;
+.og-name {
+  font-size: 76px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
 }
 
-/* The line's strip, sized in pixels rather than screen heights. */
-.card-level .ink {
-  top: -54px;
-  height: 108px;
+.og-role {
+  margin-top: 16px;
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--text);
 }
 
-.card-ridges {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 200px;
+.og-kicker {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.og-title {
+  margin-top: 16px;
+  font-size: 80px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.og-sub {
+  margin-top: 16px;
+  color: var(--text-2);
+  font-size: 26px;
+  line-height: 1.4;
+}
+
+.og-by {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 34px;
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 19px;
+}
+
+.og-by-mark {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  font-size: 16px;
+  letter-spacing: -0.04em;
+}
+
+.og-art {
+  position: relative;
+  align-self: center;
+  display: grid;
+  place-items: center;
   margin: 0;
+  padding: 64px 30px 36px;
+  border: 1px solid var(--line-2);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.07) 1px, transparent 0) 0 0 / 16px 16px,
+    var(--bg-3);
+}
+
+.og-art-label {
+  position: absolute;
+  top: 22px;
+  left: 26px;
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
